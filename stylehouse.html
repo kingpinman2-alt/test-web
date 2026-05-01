@@ -1,0 +1,1475 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Style House | ستايل هاوس للستائر والمفروشات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700;900&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --gold-dark: #A8860A;
+  --black: #0A0A0A;
+  --charcoal: #1A1A1A;
+  --charcoal2: #222222;
+  --beige: #F5EDD8;
+  --ivory: #FAF6EC;
+  --cream: #F0E8D0;
+  --text-light: #E8DCC8;
+  --text-muted: #9A8870;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background: var(--black);
+  color: var(--text-light);
+  overflow-x: hidden;
+  direction: rtl;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed; top: 0; right: 0; left: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.5rem 5%;
+  transition: all 0.5s ease;
+}
+nav.scrolled {
+  background: rgba(10,10,10,0.97);
+  backdrop-filter: blur(20px);
+  padding: 1rem 5%;
+  border-bottom: 1px solid rgba(212,175,55,0.15);
+  box-shadow: 0 4px 40px rgba(0,0,0,0.8);
+}
+.nav-logo {
+  display: flex; flex-direction: column; align-items: flex-end;
+}
+.nav-logo .en { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 3px; font-weight: 700; }
+.nav-logo .ar { font-size: 0.65rem; color: var(--text-muted); letter-spacing: 1px; font-weight: 300; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--text-light); text-decoration: none; font-size: 0.9rem;
+  font-weight: 400; position: relative; transition: color 0.3s;
+  letter-spacing: 0.5px;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; right: 0;
+  width: 0; height: 1px; background: var(--gold);
+  transition: width 0.4s ease;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: transparent; border: 1px solid var(--gold);
+  color: var(--gold); padding: 0.6rem 1.8rem; font-family: 'Cairo', sans-serif;
+  font-size: 0.9rem; cursor: pointer; letter-spacing: 1px;
+  transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.nav-cta::before {
+  content: ''; position: absolute; inset: 0;
+  background: var(--gold); transform: scaleX(0); transform-origin: right;
+  transition: transform 0.4s ease; z-index: -1;
+}
+.nav-cta:hover { color: var(--black); }
+.nav-cta:hover::before { transform: scaleX(1); }
+
+/* ─── HERO ─── */
+.hero {
+  height: 100vh; position: relative; display: flex;
+  align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background: 
+    linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(26,26,26,0.7) 50%, rgba(10,10,10,0.95) 100%),
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"><rect width="60" height="60" fill="%230A0A0A"/><rect x="0" y="0" width="1" height="60" fill="%23D4AF3708"/><rect x="0" y="0" width="60" height="1" fill="%23D4AF3708"/></svg>');
+  animation: heroBgZoom 20s ease-in-out infinite alternate;
+}
+
+/* Fabric texture overlay */
+.hero-bg::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(212,175,55,0.015) 3px,
+      rgba(212,175,55,0.015) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 8px,
+      rgba(212,175,55,0.01) 8px,
+      rgba(212,175,55,0.01) 9px
+    );
+}
+
+/* Curtain shapes */
+.hero-curtain-left, .hero-curtain-right {
+  position: absolute; top: 0; height: 100%; width: 22%;
+  z-index: 1;
+}
+.hero-curtain-left {
+  right: 0;
+  background: linear-gradient(to left, rgba(212,175,55,0.12) 0%, rgba(212,175,55,0.04) 60%, transparent 100%);
+  border-right: none;
+}
+.hero-curtain-left::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px, transparent 18px,
+    rgba(212,175,55,0.06) 18px, rgba(212,175,55,0.06) 20px
+  );
+}
+.hero-curtain-right {
+  left: 0;
+  background: linear-gradient(to right, rgba(212,175,55,0.12) 0%, rgba(212,175,55,0.04) 60%, transparent 100%);
+}
+.hero-curtain-right::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0px, transparent 18px,
+    rgba(212,175,55,0.06) 18px, rgba(212,175,55,0.06) 20px
+  );
+}
+
+@keyframes heroBgZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* Particles */
+.particles { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.particle {
+  position: absolute; width: 2px; height: 2px;
+  background: var(--gold); border-radius: 50%;
+  opacity: 0; animation: float linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+}
+
+.hero-content {
+  position: relative; z-index: 2; text-align: center;
+  max-width: 800px; padding: 0 2rem;
+}
+.hero-badge {
+  display: inline-block; border: 1px solid rgba(212,175,55,0.4);
+  color: var(--gold); font-size: 0.75rem; letter-spacing: 3px;
+  padding: 0.4rem 1.5rem; margin-bottom: 2rem;
+  animation: fadeInDown 1s ease 0.2s both;
+  font-weight: 300;
+}
+.hero-title {
+  font-family: 'Cairo', sans-serif; font-weight: 900;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  line-height: 1.1; margin-bottom: 1.2rem;
+  animation: fadeInUp 1s ease 0.5s both;
+}
+.hero-title .gold { color: var(--gold); display: block; }
+.hero-title .white { color: #fff; display: block; }
+.hero-subtitle {
+  font-size: 1.1rem; color: var(--text-muted); margin-bottom: 3rem;
+  font-weight: 300; letter-spacing: 1px;
+  animation: fadeInUp 1s ease 0.8s both;
+}
+.hero-line {
+  width: 60px; height: 1px; background: var(--gold);
+  margin: 0 auto 2rem; animation: expandLine 1s ease 1s both;
+}
+@keyframes expandLine { from { width: 0; } to { width: 60px; } }
+
+.hero-buttons {
+  display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeInUp 1s ease 1.1s both;
+}
+.btn-primary {
+  background: var(--gold); color: var(--black);
+  border: none; padding: 1rem 2.5rem;
+  font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 700;
+  cursor: pointer; letter-spacing: 1px;
+  transition: all 0.3s ease; clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 40px rgba(212,175,55,0.4); }
+.btn-secondary {
+  background: transparent; color: var(--gold);
+  border: 1px solid var(--gold); padding: 1rem 2.5rem;
+  font-family: 'Cairo', sans-serif; font-size: 1rem; font-weight: 600;
+  cursor: pointer; letter-spacing: 1px;
+  transition: all 0.3s ease;
+}
+.btn-secondary:hover { background: rgba(212,175,55,0.08); transform: translateY(-2px); }
+
+.hero-scroll {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  animation: fadeIn 1s ease 2s both;
+}
+.hero-scroll span { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 2px; }
+.scroll-line {
+  width: 1px; height: 50px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scrollPulse 2s ease infinite;
+}
+@keyframes scrollPulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+/* ─── SECTION BASE ─── */
+section { padding: 6rem 5%; }
+.section-label {
+  display: inline-block; color: var(--gold); font-size: 0.7rem;
+  letter-spacing: 4px; text-transform: uppercase; margin-bottom: 1rem;
+  font-weight: 300;
+}
+.section-title {
+  font-family: 'Cairo', sans-serif; font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3rem); line-height: 1.2; margin-bottom: 1rem;
+  color: #fff;
+}
+.section-title .gold { color: var(--gold); }
+.section-desc {
+  color: var(--text-muted); font-size: 1rem; font-weight: 300;
+  max-width: 500px; line-height: 1.8;
+}
+.section-divider {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 3rem;
+}
+.divider-line { flex: 1; height: 1px; background: rgba(212,175,55,0.2); }
+.divider-diamond {
+  width: 8px; height: 8px; background: var(--gold);
+  transform: rotate(45deg); flex-shrink: 0;
+}
+
+/* ─── STATS BAR ─── */
+.stats-bar {
+  background: var(--charcoal); border-top: 1px solid rgba(212,175,55,0.15);
+  border-bottom: 1px solid rgba(212,175,55,0.15);
+  padding: 2.5rem 5%; display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: 'Playfair Display', serif; font-size: 2.5rem;
+  color: var(--gold); font-weight: 700; display: block;
+}
+.stat-label { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1px; margin-top: 0.3rem; }
+
+/* ─── PRODUCTS ─── */
+.products-section { background: var(--charcoal); }
+.products-header { text-align: center; margin-bottom: 4rem; }
+.products-header .section-desc { margin: 0 auto; }
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem; max-width: 1200px; margin: 0 auto;
+}
+.product-card {
+  position: relative; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(212,175,55,0.1);
+  transition: all 0.5s ease; background: var(--charcoal2);
+}
+.product-card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.8), 0 0 0 1px rgba(212,175,55,0.3); }
+.product-img {
+  height: 260px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.product-img-visual {
+  width: 100%; height: 100%;
+  transition: transform 0.6s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.product-card:hover .product-img-visual { transform: scale(1.08); }
+.product-img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 60%);
+  z-index: 1;
+}
+.product-badge {
+  position: absolute; top: 1rem; right: 1rem; z-index: 2;
+  background: var(--gold); color: var(--black);
+  font-size: 0.7rem; font-weight: 700; padding: 0.3rem 0.8rem; letter-spacing: 1px;
+}
+.product-info { padding: 1.5rem; position: relative; }
+.product-category { font-size: 0.7rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 0.5rem; font-weight: 300; }
+.product-name { font-size: 1.3rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+.product-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.2rem; font-weight: 300; line-height: 1.7; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-price .amount { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--gold); font-weight: 700; }
+.product-price .old { font-size: 0.8rem; color: var(--text-muted); text-decoration: line-through; display: block; }
+.product-price .currency { font-size: 0.8rem; color: var(--gold-dark); }
+.product-btn {
+  background: transparent; border: 1px solid rgba(212,175,55,0.4);
+  color: var(--gold); padding: 0.5rem 1.2rem;
+  font-family: 'Cairo', sans-serif; font-size: 0.8rem; cursor: pointer;
+  transition: all 0.3s ease; letter-spacing: 1px;
+}
+.product-btn:hover { background: var(--gold); color: var(--black); }
+
+/* Fabric swatches for product visuals */
+.swatch-grid {
+  display: grid; width: 100%; height: 100%;
+  overflow: hidden;
+}
+.swatch-item { flex: 1; }
+
+/* ─── OFFER SECTION ─── */
+.offer-section {
+  background: var(--black); position: relative; overflow: hidden;
+  text-align: center; padding: 5rem 5%;
+}
+.offer-section::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, transparent 70%);
+}
+.offer-label { font-size: 0.75rem; letter-spacing: 4px; color: var(--gold); margin-bottom: 1.5rem; font-weight: 300; }
+.offer-main {
+  font-family: 'Cairo', sans-serif; font-weight: 900;
+  font-size: clamp(2rem, 6vw, 4.5rem); color: #fff; line-height: 1.1;
+  margin-bottom: 1rem;
+}
+.offer-main .gold { color: var(--gold); }
+.offer-sub { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2.5rem; font-weight: 300; }
+.offer-details {
+  display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; margin-bottom: 3rem;
+}
+.offer-detail { text-align: center; }
+.offer-detail .icon { font-size: 2rem; margin-bottom: 0.5rem; }
+.offer-detail .text { font-size: 0.85rem; color: var(--text-muted); font-weight: 300; }
+.offer-detail .bold { font-size: 1rem; color: #fff; font-weight: 700; }
+.offer-tag {
+  display: inline-block;
+  border: 2px solid var(--gold); color: var(--gold);
+  font-size: clamp(1.5rem, 4vw, 3rem); font-weight: 900;
+  padding: 0.5rem 2rem; margin-bottom: 2rem;
+  animation: offerPulse 2s ease infinite;
+  font-family: 'Playfair Display', serif;
+}
+@keyframes offerPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(212,175,55,0.2); }
+  50% { box-shadow: 0 0 50px rgba(212,175,55,0.5), 0 0 100px rgba(212,175,55,0.2); }
+}
+
+/* ─── WHY US ─── */
+.why-section { background: var(--charcoal2); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem; margin-top: 4rem;
+}
+.why-card {
+  padding: 2.5rem 2rem; border: 1px solid rgba(212,175,55,0.1);
+  position: relative; transition: all 0.4s ease; text-align: center;
+  background: rgba(255,255,255,0.02);
+}
+.why-card::before {
+  content: ''; position: absolute; inset: 0;
+  border: 1px solid transparent;
+  transition: border-color 0.4s ease;
+}
+.why-card:hover { transform: translateY(-8px); background: rgba(212,175,55,0.04); }
+.why-card:hover::before { border-color: rgba(212,175,55,0.4); }
+.why-icon {
+  width: 60px; height: 60px; margin: 0 auto 1.5rem;
+  border: 1px solid rgba(212,175,55,0.4); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  transition: all 0.4s ease;
+}
+.why-card:hover .why-icon { border-color: var(--gold); box-shadow: 0 0 20px rgba(212,175,55,0.3); }
+.why-title { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 0.8rem; }
+.why-text { font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; font-weight: 300; }
+
+/* ─── SHOWROOM ─── */
+.showroom-section {
+  background: var(--black); display: grid;
+  grid-template-columns: 1fr 1fr; min-height: 600px;
+}
+.showroom-img {
+  position: relative; overflow: hidden;
+  background: var(--charcoal);
+}
+.showroom-img-inner {
+  width: 100%; height: 100%; min-height: 500px;
+  background: 
+    linear-gradient(135deg, rgba(10,10,10,0.3) 0%, rgba(212,175,55,0.05) 100%),
+    var(--charcoal);
+  display: flex; align-items: center; justify-content: center;
+  position: relative; overflow: hidden;
+}
+
+/* Showroom visual representation */
+.showroom-visual {
+  width: 100%; height: 100%; position: absolute; inset: 0;
+  background: linear-gradient(180deg, #1a1410 0%, #0d0d0d 100%);
+  display: flex; align-items: flex-end; justify-content: center;
+  overflow: hidden;
+}
+.showroom-curtain-display {
+  display: flex; width: 100%; height: 90%; align-items: flex-start;
+  justify-content: center; gap: 0;
+}
+.curtain-panel {
+  flex: 1; height: 100%;
+  position: relative; overflow: hidden;
+}
+.curtain-fold {
+  position: absolute; top: 0; bottom: 0;
+  width: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0px,
+    transparent 18px,
+    rgba(255,255,255,0.03) 18px,
+    rgba(255,255,255,0.03) 20px
+  );
+}
+.showroom-floor {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 80px;
+  background: linear-gradient(to top, #2a2418, transparent);
+}
+.showroom-light {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 120%; height: 60%;
+  background: radial-gradient(ellipse at top center, rgba(255,220,120,0.15) 0%, transparent 70%);
+}
+
+.showroom-content { padding: 5rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+.showroom-address {
+  display: flex; align-items: flex-start; gap: 1rem; margin-top: 2rem;
+  padding: 1.5rem; border: 1px solid rgba(212,175,55,0.15);
+  background: rgba(212,175,55,0.03);
+}
+.address-icon { color: var(--gold); font-size: 1.5rem; flex-shrink: 0; margin-top: 0.2rem; }
+.address-title { font-size: 0.8rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 0.3rem; font-weight: 300; }
+.address-text { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; }
+.showroom-hours {
+  margin-top: 1.5rem; padding: 1.5rem;
+  border: 1px solid rgba(212,175,55,0.1);
+  background: rgba(255,255,255,0.02);
+}
+.hours-title { font-size: 0.75rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 1rem; font-weight: 300; }
+.hours-row { display: flex; justify-content: space-between; margin-bottom: 0.5rem; }
+.hours-day { font-size: 0.85rem; color: var(--text-muted); }
+.hours-time { font-size: 0.85rem; color: #fff; }
+
+/* ─── GALLERY ─── */
+.gallery-section { background: var(--charcoal); }
+.gallery-header { text-align: center; margin-bottom: 4rem; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: auto;
+  gap: 1rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.gallery-item {
+  position: relative; overflow: hidden; cursor: pointer;
+  border: 1px solid rgba(212,175,55,0.08);
+  transition: all 0.4s ease;
+}
+.gallery-item:first-child { grid-column: span 2; grid-row: span 2; }
+.gallery-item:nth-child(5) { grid-column: span 2; }
+.gallery-item-inner {
+  width: 100%; padding-bottom: 75%;
+  position: relative; overflow: hidden;
+}
+.gallery-item:first-child .gallery-item-inner { padding-bottom: 60%; }
+.gallery-item:nth-child(5) .gallery-item-inner { padding-bottom: 50%; }
+.gallery-visual {
+  position: absolute; inset: 0;
+  transition: transform 0.6s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+.gallery-item:hover .gallery-visual { transform: scale(1.08); }
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 50%);
+  opacity: 0; transition: opacity 0.4s ease; z-index: 1;
+  display: flex; align-items: flex-end; padding: 1.5rem;
+}
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+.gallery-item:hover { border-color: rgba(212,175,55,0.4); box-shadow: 0 0 30px rgba(212,175,55,0.1); }
+.gallery-label { color: #fff; font-size: 0.9rem; font-weight: 600; }
+
+/* ─── TESTIMONIALS ─── */
+.testimonials-section { background: var(--black); }
+.testimonials-header { text-align: center; margin-bottom: 4rem; }
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+}
+.testimonial-card {
+  padding: 2.5rem; border: 1px solid rgba(212,175,55,0.1);
+  background: rgba(255,255,255,0.02); position: relative;
+  transition: all 0.4s ease;
+}
+.testimonial-card::before {
+  content: '"'; position: absolute; top: 1rem; right: 1.5rem;
+  font-size: 5rem; color: rgba(212,175,55,0.1); font-family: 'Playfair Display', serif;
+  line-height: 1;
+}
+.testimonial-card:hover { border-color: rgba(212,175,55,0.3); transform: translateY(-4px); }
+.stars { color: var(--gold); font-size: 1rem; margin-bottom: 1rem; letter-spacing: 2px; }
+.testimonial-text { font-size: 0.95rem; color: var(--text-light); line-height: 1.9; margin-bottom: 1.5rem; font-weight: 300; }
+.testimonial-author { display: flex; align-items: center; gap: 1rem; }
+.author-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--black); font-weight: 700; font-size: 1rem;
+  flex-shrink: 0;
+}
+.author-name { font-size: 0.95rem; font-weight: 700; color: #fff; }
+.author-city { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.1rem; }
+
+/* ─── CONTACT ─── */
+.contact-section {
+  background: var(--charcoal2);
+  display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+}
+.contact-info { padding-right: 2rem; }
+.contact-info .section-desc { margin-bottom: 3rem; }
+.contact-detail {
+  display: flex; align-items: center; gap: 1.2rem;
+  padding: 1.2rem 0; border-bottom: 1px solid rgba(212,175,55,0.1);
+}
+.contact-detail:last-child { border-bottom: none; }
+.contact-icon {
+  width: 44px; height: 44px; border: 1px solid rgba(212,175,55,0.4);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold); font-size: 1.1rem; flex-shrink: 0;
+}
+.contact-detail-label { font-size: 0.7rem; color: var(--text-muted); letter-spacing: 2px; margin-bottom: 0.2rem; font-weight: 300; }
+.contact-detail-value { font-size: 0.95rem; color: var(--text-light); }
+
+/* Form */
+.contact-form { padding: 3rem; background: rgba(212,175,55,0.03); border: 1px solid rgba(212,175,55,0.1); }
+.form-title { font-size: 1.4rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+.form-sub { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 2rem; font-weight: 300; }
+.form-group { margin-bottom: 1.5rem; }
+.form-label { display: block; font-size: 0.75rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 0.6rem; font-weight: 300; }
+.form-input, .form-select, .form-textarea {
+  width: 100%; background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,175,55,0.2); color: var(--text-light);
+  padding: 0.9rem 1.2rem; font-family: 'Cairo', sans-serif; font-size: 0.9rem;
+  transition: all 0.3s ease; outline: none; direction: rtl;
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color: var(--gold); background: rgba(212,175,55,0.05);
+  box-shadow: 0 0 20px rgba(212,175,55,0.1);
+}
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-muted); }
+.form-textarea { height: 100px; resize: none; }
+.form-select { cursor: pointer; }
+.form-select option { background: var(--charcoal); }
+.form-submit {
+  width: 100%; background: var(--gold); color: var(--black);
+  border: none; padding: 1.1rem; font-family: 'Cairo', sans-serif;
+  font-size: 1rem; font-weight: 700; cursor: pointer; letter-spacing: 2px;
+  transition: all 0.3s ease; position: relative; overflow: hidden;
+}
+.form-submit::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(255,255,255,0.2); transform: translateX(-100%);
+  transition: transform 0.4s ease;
+}
+.form-submit:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,0.4); }
+.form-submit:hover::after { transform: translateX(100%); }
+
+/* ─── FOOTER ─── */
+footer {
+  background: #050505; border-top: 1px solid rgba(212,175,55,0.15);
+  padding: 4rem 5% 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem; margin-bottom: 3rem;
+}
+.footer-brand .logo { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); letter-spacing: 3px; }
+.footer-brand .logo-ar { font-size: 0.8rem; color: var(--text-muted); letter-spacing: 1px; margin-top: 0.3rem; }
+.footer-brand p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.9; margin-top: 1rem; font-weight: 300; max-width: 280px; }
+.footer-socials { display: flex; gap: 0.8rem; margin-top: 1.5rem; }
+.social-icon {
+  width: 36px; height: 36px; border: 1px solid rgba(212,175,55,0.3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-muted); font-size: 0.9rem; transition: all 0.3s ease;
+  text-decoration: none;
+}
+.social-icon:hover { border-color: var(--gold); color: var(--gold); background: rgba(212,175,55,0.08); }
+.footer-col h4 { font-size: 0.8rem; color: var(--gold); letter-spacing: 2px; margin-bottom: 1.5rem; font-weight: 300; }
+.footer-col ul { list-style: none; }
+.footer-col ul li { margin-bottom: 0.8rem; }
+.footer-col ul li a { color: var(--text-muted); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; font-weight: 300; }
+.footer-col ul li a:hover { color: var(--gold); }
+.footer-bottom {
+  padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-bottom p { font-size: 0.75rem; color: var(--text-muted); font-weight: 300; }
+.footer-bottom .gold { color: var(--gold); }
+
+/* ─── WHATSAPP FLOAT ─── */
+.whatsapp-float {
+  position: fixed; bottom: 2rem; left: 2rem; z-index: 999;
+  width: 56px; height: 56px;
+  background: #25D366; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+  cursor: pointer; transition: all 0.3s ease;
+  animation: waPulse 3s ease infinite;
+  text-decoration: none; color: #fff; font-size: 1.5rem;
+}
+.whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.7); }
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+  50% { box-shadow: 0 4px 40px rgba(37,211,102,0.8), 0 0 0 10px rgba(37,211,102,0.1); }
+}
+.whatsapp-tooltip {
+  position: absolute; right: calc(100% + 1rem);
+  background: var(--charcoal); color: #fff;
+  font-family: 'Cairo', sans-serif; font-size: 0.8rem;
+  padding: 0.4rem 0.9rem; white-space: nowrap; border-radius: 2px;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  border: 1px solid rgba(212,175,55,0.2);
+}
+.whatsapp-float:hover .whatsapp-tooltip { opacity: 1; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+
+.reveal {
+  opacity: 0; transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── MOBILE NAV ─── */
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+.hamburger span { width: 24px; height: 1px; background: var(--gold); transition: all 0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .showroom-section { grid-template-columns: 1fr; }
+  .contact-section { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-item:first-child { grid-column: span 2; }
+  .gallery-item:nth-child(5) { grid-column: span 1; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 4rem 5%; }
+  .hero-title { font-size: 2.5rem; }
+  .products-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr 1fr; }
+  .gallery-item:first-child { grid-column: span 2; }
+  .gallery-item:nth-child(5) { grid-column: span 2; }
+  .stats-bar { flex-direction: column; align-items: center; }
+  .why-grid { grid-template-columns: 1fr 1fr; }
+  .offer-details { gap: 1.5rem; }
+  .whatsapp-float { left: 1rem; bottom: 1rem; }
+}
+@media (max-width: 480px) {
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .gallery-item:first-child, .gallery-item:nth-child(5) { grid-column: span 1; }
+  .why-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── FABRIC COLOR PALETTES for product visuals ─── */
+.fabric-linen { background: linear-gradient(135deg, #c4b89a 0%, #a89880 25%, #d0c0a0 50%, #b8a888 75%, #c8b898 100%); }
+.fabric-outdoor { background: linear-gradient(135deg, #e8e020 0%, #ff6040 15%, #40c040 30%, #4080ff 45%, #ff40a0 60%, #c040ff 75%, #ff8020 90%, #40e0e0 100%); }
+.fabric-metallic { background: linear-gradient(135deg, #a0a0a0 0%, #c8c0b0 25%, #888890 50%, #c0b8a8 75%, #909098 100%); }
+.fabric-velvet { background: linear-gradient(135deg, #4a2040 0%, #6a3060 25%, #3a1830 50%, #5a2850 75%, #2a1020 100%); }
+.fabric-sheer { background: linear-gradient(135deg, #f0ece4 0%, #e8e0d0 30%, #f8f4ec 60%, #e0d8c8 100%); }
+.fabric-blackout { background: linear-gradient(135deg, #1a1818 0%, #2a2020 30%, #120e10 60%, #1e1818 100%); }
+.fabric-colored-stripe {
+  background: repeating-linear-gradient(
+    0deg,
+    #e8d8a0 0px, #e8d8a0 20px,
+    #c8b880 20px, #c8b880 40px,
+    #d8c890 40px, #d8c890 60px
+  );
+}
+
+/* Swatch display for outdoor */
+.swatch-row {
+  display: flex; height: 100%; width: 100%;
+}
+.swatch-col { flex: 1; }
+
+/* Loading overlay shimmer for hero */
+.hero-shimmer-lines {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+}
+.shimmer-line {
+  position: absolute; height: 1px; width: 100%;
+  background: linear-gradient(to right, transparent, rgba(212,175,55,0.15), transparent);
+  animation: shimmerMove 8s linear infinite;
+}
+
+@keyframes shimmerMove {
+  0% { transform: translateY(-10px); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Section connectors */
+.section-corner {
+  width: 40px; height: 40px;
+  border-top: 1px solid var(--gold);
+  border-right: 1px solid var(--gold);
+  position: absolute; top: 2rem; left: 2rem;
+  opacity: 0.3;
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <span class="en">Style House</span>
+    <span class="ar">ستايل هاوس للستائر والمفروشات</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#hero">الرئيسية</a></li>
+    <li><a href="#products">المنتجات</a></li>
+    <li><a href="#showroom">معرضنا</a></li>
+    <li><a href="#why">من نحن</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">احجز استشارة</button>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <div class="hero-shimmer-lines" id="shimmerLines"></div>
+  </div>
+  <div class="hero-curtain-left"></div>
+  <div class="hero-curtain-right"></div>
+  <div class="particles" id="particles"></div>
+  
+  <div class="hero-content">
+    <div class="hero-badge">LUXURY CURTAINS & HOME DECOR</div>
+    <h1 class="hero-title">
+      <span class="gold">فخامة الستائر</span>
+      <span class="white">تبدأ من هنا</span>
+    </h1>
+    <div class="hero-line"></div>
+    <p class="hero-subtitle">تصميم، جودة، وتركيب باحتراف — منذ أكثر من 10 سنوات</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">تصفح المنتجات</button>
+      <button class="btn-secondary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">اطلب استشارة</button>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <span>تمرير</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <span class="stat-num" data-count="2000">0</span>
+    <div class="stat-label">عميل سعيد</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-1">
+    <span class="stat-num" data-count="10">0</span>
+    <div class="stat-label">سنوات خبرة</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-2">
+    <span class="stat-num" data-count="500">0</span>
+    <div class="stat-label">مشروع منجز</div>
+  </div>
+  <div class="stat-item reveal reveal-delay-3">
+    <span class="stat-num" data-count="50">0</span>
+    <div class="stat-label">نوع قماش مختلف</div>
+  </div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products-section" id="products">
+  <div class="products-header reveal">
+    <div class="section-label">مجموعتنا الفاخرة</div>
+    <h2 class="section-title">أرقى <span class="gold">الستائر والمفروشات</span></h2>
+    <p class="section-desc">نقدم أجود الخامات المستوردة بتصاميم عصرية تناسب ذوقك الرفيع</p>
+  </div>
+
+  <div class="products-grid">
+    <!-- Card 1: كتان كوبا -->
+    <div class="product-card reveal">
+      <div class="product-img">
+        <div class="product-img-visual">
+          <div style="width:100%;height:100%;display:flex;align-items:stretch;">
+            <div style="flex:1;background:linear-gradient(180deg,#b8c4d0 0%,#8898a8 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#c0c8b8 0%,#909880 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#d0b890 0%,#a08060 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#c0b0c8 0%,#908098 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#d0c8a0 0%,#a09870 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#b8c8d0 0%,#88a0a8 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#c8b0b0 0%,#988088 100%);"></div>
+          </div>
+        </div>
+        <div class="product-img-overlay"></div>
+        <div class="product-badge">جديد</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">كتان فاخر</div>
+        <div class="product-name">كتان كوبا</div>
+        <div class="product-desc">قماش كتان طبيعي عالي الجودة بألوان متنوعة، خفيف ومريح مع مظهر أنيق</div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="old">200 جنيه</span>
+            <span class="amount">140</span> <span class="currency">جنيه/م</span>
+          </div>
+          <button class="product-btn">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: ستائر أوت دور -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-img">
+        <div class="product-img-visual">
+          <div style="width:100%;height:100%;display:flex;align-items:stretch;">
+            <div style="flex:1;background:#e8e020;"></div>
+            <div style="flex:1;background:#ff6040;"></div>
+            <div style="flex:1;background:#40c040;"></div>
+            <div style="flex:1;background:#4080ff;"></div>
+            <div style="flex:1;background:#ff40b0;"></div>
+            <div style="flex:1;background:#c040e0;"></div>
+            <div style="flex:1;background:#ff8020;"></div>
+            <div style="flex:1;background:#20d0d0;"></div>
+            <div style="flex:1;background:#c0c0c0;"></div>
+          </div>
+        </div>
+        <div class="product-img-overlay"></div>
+        <div class="product-badge">الأكثر طلباً</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">ستائر خارجية</div>
+        <div class="product-name">ستائر أوت دور</div>
+        <div class="product-desc">مقاومة للماء والشمس، ألوان نابضة تدوم طويلاً، مثالية للشرفات والحدائق</div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="old">190 جنيه</span>
+            <span class="amount">150</span> <span class="currency">جنيه/م</span>
+          </div>
+          <button class="product-btn">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: كتان معالم -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-img">
+        <div class="product-img-visual">
+          <div style="width:100%;height:100%;display:flex;align-items:stretch;">
+            <div style="flex:1;background:linear-gradient(180deg,#c0b898 0%,#908870 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#d0c8a8 0%,#a09878 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#b8b090 0%,#888068 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#c8c0a0 0%,#989070 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#d8d0b0 0%,#a8a080 100%);"></div>
+          </div>
+        </div>
+        <div class="product-img-overlay"></div>
+        <div class="product-badge">فاخر</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">كتان راقي</div>
+        <div class="product-name">كتان معالم</div>
+        <div class="product-desc">قماش كتان ذو نسيج منقوش بتصاميم جمالية راقية تضفي طابعاً فاخراً على مساحتك</div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="old">285 جنيه</span>
+            <span class="amount">190</span> <span class="currency">جنيه/م</span>
+          </div>
+          <button class="product-btn">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 4: ستائر بلاك أوت -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-img">
+        <div class="product-img-visual">
+          <div style="width:100%;height:100%;display:flex;align-items:stretch;">
+            <div style="flex:1;background:linear-gradient(180deg,#2a2020 0%,#0a0808 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#201820 0%,#080808 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#181020 0%,#080010 100%);"></div>
+            <div style="flex:1;background:linear-gradient(180deg,#201818 0%,#100808 100%);"></div>
+          </div>
+        </div>
+        <div class="product-img-overlay"></div>
+        <div class="product-badge">مميز</div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">ستائر معتمة</div>
+        <div class="product-name">بلاك أوت الفاخر</div>
+        <div class="product-desc">حجب كامل للضوء مع تصميم أنيق، مثالية لغرف النوم وأماكن الراحة</div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="amount">220</span> <span class="currency">جنيه/م</span>
+          </div>
+          <button class="product-btn">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 5: تول ملكي -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-img">
+        <div class="product-img-visual">
+          <div style="width:100%;height:100%;
+            background: linear-gradient(135deg, #f8f4ee 0%, #f0ece4 50%, #ece4d8 100%);
+            display:flex; align-items:center; justify-content:center;">
+            <div style="width:90%;height:90%;
+              background:repeating-linear-gradient(
+                90deg,
+                transparent 0px, transparent 6px,
+                rgba(212,175,55,0.15) 6px, rgba(212,175,55,0.15) 7px
+              ),
+              repeating-linear-gradient(
+                0deg,
+                transparent 0px, transparent 6px,
+                rgba(212,175,55,0.1) 6px, rgba(212,175,55,0.1) 7px
+              );
+              border: 1px solid rgba(212,175,55,0.2);">
+            </div>
+          </div>
+        </div>
+        <div class="product-img-overlay"></div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">ستائر شفافة</div>
+        <div class="product-name">تول ملكي</div>
+        <div class="product-desc">شفاف وخفيف مع لمسة ذهبية رقيقة، يمنح المكان إضاءة طبيعية وهدوءاً</div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="amount">95</span> <span class="currency">جنيه/م</span>
+          </div>
+          <button class="product-btn">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 6: مفروشات -->
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-img">
+        <div class="product-img-visual" style="background:linear-gradient(135deg,#3a2040,#6a3060,#4a2848,#2a1030);">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 20px,rgba(212,175,55,0.05) 20px,rgba(212,175,55,0.05) 22px);"></div>
+        </div>
+        <div class="product-img-overlay"></div>
+      </div>
+      <div class="product-info">
+        <div class="product-category">مفروشات فاخرة</div>
+        <div class="product-name">فيلفيت ملكي</div>
+        <div class="product-desc">مخمل ناعم فاخر بألوان غنية وعميقة، تضفي على المكان روح الفخامة الحقيقية</div>
+        <div class="product-footer">
+          <div class="product-price">
+            <span class="amount">280</span> <span class="currency">جنيه/م</span>
+          </div>
+          <button class="product-btn">اطلب الآن</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER SECTION -->
+<section class="offer-section">
+  <div class="offer-label">عرض رمضان الخاص</div>
+  <div class="offer-tag">🎁 عرض حصري</div>
+  <h2 class="offer-main">
+    اشتري <span class="gold">3 ستائر</span><br>واحصل على الـ4 <span class="gold">هدية</span>
+  </h2>
+  <p class="offer-sub">أو اكسسوارات كاملة مجاناً — عرض خاص طول شهر رمضان</p>
+  <div class="offer-details">
+    <div class="offer-detail">
+      <div class="icon">✂️</div>
+      <div class="bold">تركيب مجاني</div>
+      <div class="text">شامل العمالة والأدوات</div>
+    </div>
+    <div class="offer-detail">
+      <div class="icon">🎁</div>
+      <div class="bold">خصم 150 جنيه</div>
+      <div class="text">على كل طلب جديد</div>
+    </div>
+    <div class="offer-detail">
+      <div class="icon">🚚</div>
+      <div class="bold">توصيل مجاني</div>
+      <div class="text">لجميع محافظات مصر</div>
+    </div>
+    <div class="offer-detail">
+      <div class="icon">⭐</div>
+      <div class="bold">ضمان الجودة</div>
+      <div class="text">استبدال مجاني خلال 30 يوم</div>
+    </div>
+  </div>
+  <button class="btn-primary" style="font-size:1.1rem;padding:1.2rem 3rem;" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+    احجز العرض الآن
+  </button>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div style="text-align:center; margin-bottom:1rem;" class="reveal">
+    <div class="section-label">لماذا تختارنا</div>
+    <h2 class="section-title">نقدم <span class="gold">الأفضل</span> دائماً</h2>
+    <p class="section-desc" style="margin:0 auto;">خبرة تمتد لأكثر من عقد في عالم الستائر والمفروشات الفاخرة</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-icon">🧵</div>
+      <div class="why-title">خامات مستوردة</div>
+      <div class="why-text">نختار أجود الأقمشة من أوروبا وتركيا لنضمن لك أعلى مستويات الجودة والمتانة</div>
+    </div>
+    <div class="why-card reveal reveal-delay-1">
+      <div class="why-icon">🎨</div>
+      <div class="why-title">تصميم حسب الطلب</div>
+      <div class="why-text">فريق متخصص من المصممين يعمل معك لتحقيق رؤيتك وتحويلها إلى واقع مبهر</div>
+    </div>
+    <div class="why-card reveal reveal-delay-2">
+      <div class="why-icon">🔧</div>
+      <div class="why-title">تركيب احترافي</div>
+      <div class="why-text">فنيون متخصصون يضمنون تركيباً مثالياً ونظيفاً في أسرع وقت ممكن</div>
+    </div>
+    <div class="why-card reveal reveal-delay-3">
+      <div class="why-icon">💎</div>
+      <div class="why-title">أسعار تنافسية</div>
+      <div class="why-text">جودة فاخرة بأسعار في متناول الجميع مع عروض وخصومات مستمرة</div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWROOM -->
+<section class="showroom-section" id="showroom" style="padding:0;">
+  <div class="showroom-img">
+    <div class="showroom-visual">
+      <!-- Curtain display visual -->
+      <div class="showroom-curtain-display">
+        <div class="curtain-panel" style="background:linear-gradient(180deg,#c8b890 0%,#9a8860 100%);">
+          <div class="curtain-fold"></div>
+        </div>
+        <div class="curtain-panel" style="background:linear-gradient(180deg,#d0c8b0 0%,#a09870 100%);">
+          <div class="curtain-fold"></div>
+        </div>
+        <div class="curtain-panel" style="background:linear-gradient(180deg,#b8b0a0 0%,#888070 100%);">
+          <div class="curtain-fold"></div>
+        </div>
+        <div class="curtain-panel" style="background:linear-gradient(180deg,#e8e0c8 0%,#b8b098 100%);">
+          <div class="curtain-fold"></div>
+        </div>
+        <div class="curtain-panel" style="background:linear-gradient(180deg,#c0b898 0%,#908868 100%);">
+          <div class="curtain-fold"></div>
+        </div>
+      </div>
+      <div class="showroom-floor"></div>
+      <div class="showroom-light"></div>
+      <!-- Store sign -->
+      <div style="position:absolute;top:30%;left:50%;transform:translateX(-50%);text-align:center;z-index:2;">
+        <div style="font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);letter-spacing:4px;text-shadow:0 0 30px rgba(212,175,55,0.5);">StyleHouse</div>
+        <div style="width:100%;height:1px;background:var(--gold);margin-top:0.5rem;opacity:0.4;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="showroom-content" style="padding:4rem;">
+    <div class="section-label reveal">معرضنا الفاخر</div>
+    <h2 class="section-title reveal">زوروا <span class="gold">معرضنا</span></h2>
+    <p class="section-desc reveal" style="margin-bottom:2rem;">استمتعوا بتجربة حصرية في معرضنا المتميز واختاروا من بين مئات الأقمشة والتصاميم الفاخرة</p>
+    
+    <div class="showroom-address reveal">
+      <div class="address-icon">📍</div>
+      <div>
+        <div class="address-title">العنوان</div>
+        <div class="address-text">10 شارع مصطفى الحلفي — الحلمية — مدينة نصر<br>القاهرة، مصر</div>
+      </div>
+    </div>
+
+    <div class="showroom-hours reveal">
+      <div class="hours-title">ساعات العمل</div>
+      <div class="hours-row"><span class="hours-day">السبت — الخميس</span><span class="hours-time">10:00 ص — 10:00 م</span></div>
+      <div class="hours-row"><span class="hours-day">الجمعة</span><span class="hours-time">2:00 م — 10:00 م</span></div>
+    </div>
+
+    <div style="display:flex;gap:1rem;margin-top:2rem;" class="reveal">
+      <button class="btn-primary" onclick="window.open('https://wa.me/201027980983','_blank')">تواصل واتساب</button>
+      <button class="btn-secondary">📞 اتصل بنا</button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="gallery-header reveal">
+    <div class="section-label">معرض أعمالنا</div>
+    <h2 class="section-title">إبداعاتنا <span class="gold">في منازلكم</span></h2>
+  </div>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+      <div class="gallery-item-inner">
+        <div class="gallery-visual" style="background:linear-gradient(135deg,#c8b890,#a09060,#d0c0a0);">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 40px,rgba(255,255,255,0.04) 40px,rgba(255,255,255,0.04) 42px);"></div>
+          <div style="position:absolute;bottom:2rem;right:2rem;color:rgba(212,175,55,0.6);font-family:'Playfair Display',serif;font-size:3rem;opacity:0.3;">✦</div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">غرفة معيشة فاخرة</span></div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner">
+        <div class="gallery-visual" style="background:linear-gradient(180deg,#1a1020,#3a2040,#1a1020);">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent,transparent 30px,rgba(212,175,55,0.08) 30px,rgba(212,175,55,0.08) 32px);"></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">ستائر بلاك أوت</span></div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner">
+        <div class="gallery-visual" style="background:linear-gradient(135deg,#f0ece0,#e8e0d0,#f8f4e8);">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 12px,rgba(212,175,55,0.12) 12px,rgba(212,175,55,0.12) 13px),repeating-linear-gradient(0deg,transparent,transparent 12px,rgba(212,175,55,0.08) 12px,rgba(212,175,55,0.08) 13px);"></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">تول شفاف ذهبي</span></div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner">
+        <div class="gallery-visual" style="background:linear-gradient(180deg,#e83020,#c02010,#f04030);">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(0,0,0,0.1) 20px,rgba(0,0,0,0.1) 22px);"></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">ستائر أوت دور</span></div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner">
+        <div class="gallery-visual" style="background:linear-gradient(135deg,#d0c8a0,#b0a880,#c8c098);">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent,transparent 25px,rgba(255,255,255,0.06) 25px,rgba(255,255,255,0.06) 27px);"></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">كتان معالم فاخر</span></div>
+      </div>
+    </div>
+    <div class="gallery-item">
+      <div class="gallery-item-inner">
+        <div class="gallery-visual" style="background:linear-gradient(135deg,#4060c0,#2040a0,#6080d0);">
+          <div style="position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 15px,rgba(255,255,255,0.05) 15px,rgba(255,255,255,0.05) 16px);"></div>
+        </div>
+        <div class="gallery-overlay"><span class="gallery-label">ستائر غرفة نوم</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="testimonials-header reveal">
+    <div class="section-label">آراء عملائنا</div>
+    <h2 class="section-title">ماذا يقولون <span class="gold">عنّا</span></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">تعاملت مع ستايل هاوس لأول مرة وكانت تجربة رائعة جداً. الجودة تفوق التوقعات والفريق محترف جداً في التركيب. شكراً جزيلاً!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">م</div>
+        <div>
+          <div class="author-name">منى أحمد</div>
+          <div class="author-city">مدينة نصر، القاهرة</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">أسعار منافسة جداً مقارنة بالجودة العالية. ركبوا ستائر غرفة المعيشة وغرفتين نوم في يوم واحد ونظافة تامة. أنصح الجميع!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">خ</div>
+        <div>
+          <div class="author-name">خالد محمود</div>
+          <div class="author-city">التجمع الخامس، القاهرة</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">من أفضل محلات الستائر في القاهرة. التصميم حسب الطلب كان مبهراً والألوان طبقت بالضبط اللي طلبته. شغل محترف ١٠٠٪</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">ن</div>
+        <div>
+          <div class="author-name">نهى إبراهيم</div>
+          <div class="author-city">المعادي، القاهرة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-info">
+    <div class="section-label reveal">تواصل معنا</div>
+    <h2 class="section-title reveal">احجز <span class="gold">استشارتك</span> المجانية</h2>
+    <p class="section-desc reveal">فريقنا متاح دائماً لمساعدتك في اختيار التصميم المثالي الذي يناسب ذوقك وميزانيتك</p>
+    
+    <div style="margin-top:2.5rem;">
+      <div class="contact-detail reveal">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-detail-label">اتصل بنا</div>
+          <div class="contact-detail-value" dir="ltr">01027980983</div>
+        </div>
+      </div>
+      <div class="contact-detail reveal">
+        <div class="contact-icon">💬</div>
+        <div>
+          <div class="contact-detail-label">واتساب</div>
+          <div class="contact-detail-value" dir="ltr">01027980983</div>
+        </div>
+      </div>
+      <div class="contact-detail reveal">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-detail-label">العنوان</div>
+          <div class="contact-detail-value">10 ش مصطفى الحلفي - مدينة نصر، القاهرة</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form reveal">
+    <div class="form-title">أرسل طلبك الآن</div>
+    <div class="form-sub">سنتواصل معك خلال 24 ساعة</div>
+    
+    <div class="form-group">
+      <label class="form-label">الاسم الكريم</label>
+      <input class="form-input" type="text" placeholder="اكتب اسمك هنا">
+    </div>
+    <div class="form-group">
+      <label class="form-label">رقم الهاتف</label>
+      <input class="form-input" type="tel" placeholder="01X XXXX XXXX" dir="ltr">
+    </div>
+    <div class="form-group">
+      <label class="form-label">نوع الطلب</label>
+      <select class="form-select">
+        <option value="">اختر نوع الخدمة</option>
+        <option>ستائر كتان</option>
+        <option>ستائر بلاك أوت</option>
+        <option>ستائر أوت دور</option>
+        <option>ستائر تول</option>
+        <option>مفروشات</option>
+        <option>استشارة تصميم</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">تفاصيل الطلب</label>
+      <textarea class="form-textarea" placeholder="اذكر تفاصيل ما تحتاجه..."></textarea>
+    </div>
+    <button class="form-submit">احجز استشارة مجانية الآن</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Style House</div>
+      <div class="logo-ar">ستايل هاوس للستائر والمفروشات</div>
+      <p>نحن متخصصون في توفير أفخر أنواع الستائر والمفروشات بأعلى جودة وأنسب الأسعار. خبرة تزيد عن 10 سنوات في خدمة عملائنا الكرام.</p>
+      <div class="footer-socials">
+        <a class="social-icon" href="#" title="Facebook">f</a>
+        <a class="social-icon" href="#" title="Instagram">In</a>
+        <a class="social-icon" href="#" title="TikTok">T</a>
+        <a class="social-icon" href="https://wa.me/201027980983" title="WhatsApp">W</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#hero">الرئيسية</a></li>
+        <li><a href="#products">المنتجات</a></li>
+        <li><a href="#gallery">أعمالنا</a></li>
+        <li><a href="#why">من نحن</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>منتجاتنا</h4>
+      <ul>
+        <li><a href="#">كتان كوبا</a></li>
+        <li><a href="#">كتان معالم</a></li>
+        <li><a href="#">ستائر أوت دور</a></li>
+        <li><a href="#">بلاك أوت</a></li>
+        <li><a href="#">ستائر تول</a></li>
+        <li><a href="#">مفروشات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="tel:01027980983">📞 01027980983</a></li>
+        <li><a href="https://wa.me/201027980983">💬 واتساب</a></li>
+        <li><a href="#">📍 مدينة نصر، القاهرة</a></li>
+        <li><a href="#">10 ش مصطفى الحلفي</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 <span class="gold">Style House</span> — جميع الحقوق محفوظة</p>
+    <p>تصميم بـ ❤️ لعملائنا الكرام</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a class="whatsapp-float" href="https://wa.me/201027980983" target="_blank">
+  <div class="whatsapp-tooltip">تحدث معنا الآن</div>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+// ─── NAVBAR SCROLL ───
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 80) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+// ─── PARTICLES ───
+const particlesContainer = document.getElementById('particles');
+function createParticle() {
+  const p = document.createElement('div');
+  p.className = 'particle';
+  p.style.right = Math.random() * 100 + '%';
+  p.style.animationDuration = (8 + Math.random() * 15) + 's';
+  p.style.animationDelay = (Math.random() * 10) + 's';
+  p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+  p.style.opacity = Math.random() * 0.6;
+  particlesContainer.appendChild(p);
+  setTimeout(() => p.remove(), 25000);
+}
+setInterval(createParticle, 600);
+for (let i = 0; i < 8; i++) setTimeout(createParticle, i * 200);
+
+// ─── SHIMMER LINES ───
+const shimmerContainer = document.getElementById('shimmerLines');
+for (let i = 0; i < 5; i++) {
+  const line = document.createElement('div');
+  line.className = 'shimmer-line';
+  line.style.animationDelay = (i * 1.6) + 's';
+  line.style.animationDuration = (6 + i * 2) + 's';
+  shimmerContainer.appendChild(line);
+}
+
+// ─── REVEAL ON SCROLL ───
+const revealEls = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => observer.observe(el));
+
+// ─── COUNTER ANIMATION ───
+function animateCount(el, target) {
+  let current = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) { current = target; clearInterval(timer); }
+    el.textContent = Math.floor(current) + '+';
+  }, 25);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.count);
+      animateCount(el, target);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+
+// ─── MENU TOGGLE ───
+function toggleMenu() {
+  const links = document.querySelector('.nav-links');
+  if (!links.style.display || links.style.display === 'none') {
+    links.style.display = 'flex';
+    links.style.flexDirection = 'column';
+    links.style.position = 'fixed';
+    links.style.top = '70px';
+    links.style.right = '0';
+    links.style.left = '0';
+    links.style.background = 'rgba(10,10,10,0.98)';
+    links.style.padding = '2rem';
+    links.style.gap = '1.5rem';
+    links.style.borderBottom = '1px solid rgba(212,175,55,0.2)';
+    links.style.zIndex = '999';
+  } else {
+    links.style.display = 'none';
+  }
+}
+
+// ─── FORM SUBMIT ───
+document.querySelector('.form-submit').addEventListener('click', function() {
+  const name = document.querySelector('.form-input').value;
+  if (!name) { alert('من فضلك أدخل اسمك الكريم'); return; }
+  this.textContent = '✓ تم إرسال طلبك بنجاح';
+  this.style.background = '#2ecc71';
+  setTimeout(() => {
+    this.textContent = 'احجز استشارة مجانية الآن';
+    this.style.background = '';
+  }, 3000);
+});
+
+// ─── SMOOTH ANCHOR ───
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+});
+
+// ─── PARALLAX ───
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  const heroBg = document.querySelector('.hero-bg');
+  if (heroBg) heroBg.style.transform = `translateY(${scrollY * 0.4}px)`;
+});
+</script>
+</body>
+</html>
